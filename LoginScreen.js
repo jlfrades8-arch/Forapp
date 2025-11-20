@@ -39,11 +39,12 @@ const LoginScreen = ({ onLogin, onNavigateToRegister }) => {
     >
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.formContainer}>
-          <Text style={styles.title}>Login</Text>
+          <Text style={styles.title}>Welcome Back</Text>
 
           <TextInput
             style={styles.input}
             placeholder="Username"
+            placeholderTextColor="#555"
             value={username}
             onChangeText={setUsername}
             autoCapitalize="none"
@@ -53,6 +54,7 @@ const LoginScreen = ({ onLogin, onNavigateToRegister }) => {
           <TextInput
             style={styles.input}
             placeholder="Password"
+            placeholderTextColor="#555"
             value={password}
             onChangeText={setPassword}
             secureTextEntry
@@ -82,64 +84,47 @@ const LoginScreen = ({ onLogin, onNavigateToRegister }) => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#f5f5f5",
-  },
-  scrollContent: {
-    flexGrow: 1,
-    justifyContent: "center",
-  },
+  container: { flex: 1, backgroundColor: "#E0F7FA" },
+  scrollContent: { flexGrow: 1, justifyContent: "center", padding: 20 },
   formContainer: {
-    padding: 20,
-    backgroundColor: "#fff",
-    margin: 20,
-    borderRadius: 10,
+    padding: 25,
+    backgroundColor: "#ffffff",
+    borderRadius: 15,
     shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.15,
+    shadowRadius: 6,
+    elevation: 5,
   },
   title: {
-    fontSize: 28,
-    fontWeight: "bold",
-    marginBottom: 30,
+    fontSize: 30,
+    fontWeight: "700",
+    marginBottom: 25,
     textAlign: "center",
-    color: "#333",
+    color: "#007AFF",
   },
   input: {
     borderWidth: 1,
-    borderColor: "#ddd",
+    borderColor: "#cfd8dc",
     padding: 15,
     marginBottom: 15,
-    borderRadius: 8,
+    borderRadius: 12,
     fontSize: 16,
-    backgroundColor: "#fafafa",
+    backgroundColor: "#f1f8fb",
+    color: "#333",
   },
   button: {
     backgroundColor: "#007AFF",
     padding: 15,
-    borderRadius: 8,
+    borderRadius: 12,
     alignItems: "center",
     marginTop: 10,
+    elevation: 3,
   },
-  buttonDisabled: {
-    backgroundColor: "#ccc",
-  },
-  buttonText: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "600",
-  },
-  linkButton: {
-    marginTop: 20,
-    alignItems: "center",
-  },
-  linkText: {
-    color: "#007AFF",
-    fontSize: 14,
-  },
+  buttonDisabled: { backgroundColor: "#a0c4ff" },
+  buttonText: { color: "#fff", fontSize: 17, fontWeight: "600" },
+  linkButton: { marginTop: 20, alignItems: "center" },
+  linkText: { color: "#00BCD4", fontSize: 15, fontWeight: "500" },
 });
 
 export default LoginScreen;

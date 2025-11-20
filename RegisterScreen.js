@@ -24,26 +24,18 @@ const RegisterScreen = ({ onRegister, onNavigateToLogin }) => {
   };
 
   const handleRegister = async () => {
-    if (
-      !username.trim() ||
-      !email.trim() ||
-      !password.trim() ||
-      !confirmPassword.trim()
-    ) {
+    if (!username.trim() || !email.trim() || !password.trim() || !confirmPassword.trim()) {
       Alert.alert("Error", "Please fill in all fields");
       return;
     }
-
     if (!validateEmail(email)) {
       Alert.alert("Error", "Please enter a valid email address");
       return;
     }
-
     if (password.length < 6) {
       Alert.alert("Error", "Password must be at least 6 characters long");
       return;
     }
-
     if (password !== confirmPassword) {
       Alert.alert("Error", "Passwords do not match");
       return;
@@ -66,11 +58,12 @@ const RegisterScreen = ({ onRegister, onNavigateToLogin }) => {
     >
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.formContainer}>
-          <Text style={styles.title}>Register</Text>
+          <Text style={styles.title}>Create Account</Text>
 
           <TextInput
             style={styles.input}
             placeholder="Username"
+            placeholderTextColor="#555"
             value={username}
             onChangeText={setUsername}
             autoCapitalize="none"
@@ -80,6 +73,7 @@ const RegisterScreen = ({ onRegister, onNavigateToLogin }) => {
           <TextInput
             style={styles.input}
             placeholder="Email"
+            placeholderTextColor="#555"
             value={email}
             onChangeText={setEmail}
             autoCapitalize="none"
@@ -90,6 +84,7 @@ const RegisterScreen = ({ onRegister, onNavigateToLogin }) => {
           <TextInput
             style={styles.input}
             placeholder="Password"
+            placeholderTextColor="#555"
             value={password}
             onChangeText={setPassword}
             secureTextEntry
@@ -99,6 +94,7 @@ const RegisterScreen = ({ onRegister, onNavigateToLogin }) => {
           <TextInput
             style={styles.input}
             placeholder="Confirm Password"
+            placeholderTextColor="#555"
             value={confirmPassword}
             onChangeText={setConfirmPassword}
             secureTextEntry
@@ -128,64 +124,47 @@ const RegisterScreen = ({ onRegister, onNavigateToLogin }) => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#f5f5f5",
-  },
-  scrollContent: {
-    flexGrow: 1,
-    justifyContent: "center",
-  },
+  container: { flex: 1, backgroundColor: "#E0F7FA" },
+  scrollContent: { flexGrow: 1, justifyContent: "center", padding: 20 },
   formContainer: {
-    padding: 20,
+    padding: 25,
     backgroundColor: "#fff",
-    margin: 20,
-    borderRadius: 10,
+    borderRadius: 15,
     shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.15,
+    shadowRadius: 6,
+    elevation: 5,
   },
   title: {
-    fontSize: 28,
-    fontWeight: "bold",
-    marginBottom: 30,
+    fontSize: 30,
+    fontWeight: "700",
+    marginBottom: 25,
     textAlign: "center",
-    color: "#333",
+    color: "#007AFF",
   },
   input: {
     borderWidth: 1,
-    borderColor: "#ddd",
+    borderColor: "#cfd8dc",
     padding: 15,
     marginBottom: 15,
-    borderRadius: 8,
+    borderRadius: 12,
     fontSize: 16,
-    backgroundColor: "#fafafa",
+    backgroundColor: "#f1f8fb",
+    color: "#333",
   },
   button: {
     backgroundColor: "#007AFF",
     padding: 15,
-    borderRadius: 8,
+    borderRadius: 12,
     alignItems: "center",
     marginTop: 10,
+    elevation: 3,
   },
-  buttonDisabled: {
-    backgroundColor: "#ccc",
-  },
-  buttonText: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "600",
-  },
-  linkButton: {
-    marginTop: 20,
-    alignItems: "center",
-  },
-  linkText: {
-    color: "#007AFF",
-    fontSize: 14,
-  },
+  buttonDisabled: { backgroundColor: "#a0c4ff" },
+  buttonText: { color: "#fff", fontSize: 17, fontWeight: "600" },
+  linkButton: { marginTop: 20, alignItems: "center" },
+  linkText: { color: "#00BCD4", fontSize: 15, fontWeight: "500" },
 });
 
 export default RegisterScreen;
